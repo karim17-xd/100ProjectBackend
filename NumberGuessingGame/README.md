@@ -1,7 +1,7 @@
 # Number Guessing Game (CLI)
 
 A command-line number guessing game built in Java as part of the [roadmap.sh Number Guessing Game]
-- **Number Guessing Game:** https://roadmap.sh/projects/number-guessing-game(https://roadmap.sh/projects/number-guessing-game) project.
+- **Number Guessing Game:** https://roadmap.sh/projects/number-guessing-game([https://roadmap.sh/projects/number-guessing-game](https://roadmap.sh/projects/number-guessing-game)) project.
 
 
 
