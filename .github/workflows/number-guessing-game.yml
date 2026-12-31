@@ -1,0 +1,26 @@
+name: CI - Number Guessing Game
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'NumberGuessingGame/**'
+      - '.github/workflows/number-guessing-game.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'NumberGuessingGame/**'
+      - '.github/workflows/number-guessing-game.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compile with Maven
+        run: mvn -B -f NumberGuessingGame/pom.xml compile
