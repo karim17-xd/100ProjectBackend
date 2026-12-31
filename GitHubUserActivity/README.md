@@ -17,7 +17,7 @@ Built as a solution to the [roadmap.sh GitHub User Activity](https://roadmap.sh/
 - Format output with ANSI colors in interactive terminals, automatically respecting `NO_COLOR` and non-TTY output.
 - Handle invalid arguments, missing users (`404`), API rate limits (`403`/`429`) with reset time estimates, request timeouts (10s), network failures, empty activity lists, and corrupted cache files gracefully.
 
-## Requirements
+## Prerequisites
 
 - Node.js 18 or later (required for built-in `fetch` and `AbortSignal.timeout`).
 
@@ -36,11 +36,11 @@ GitHubUserActivity/
 
 ## Installation
 
-1. Clone the repository and move into the project directory:
+1. Clone the monorepo and move into the project directory:
 
 ```bash
-git clone [https://github.com/karim17-xd/GitHubUserActivity.git](https://github.com/karim17-xd/GitHubUserActivity.git)
-cd GitHubUserActivity
+git clone https://github.com/karim17-xd/100ProjectBackend.git
+cd 100ProjectBackend/GitHubUserActivity
 ```
 
 2. On Linux/macOS, make the entry script executable:
@@ -49,13 +49,11 @@ cd GitHubUserActivity
 chmod +x index.js
 ```
 
-3. Link the CLI globally:
+3. Link the CLI globally (or run directly via `node index.js <username>`):
 
 ```bash
 npm link
 ```
-
-If `npm link` fails with an `EACCES` permission error on Linux, configure a user-writable npm global prefix (or run `sudo npm link`).
 
 ## Usage
 
@@ -97,12 +95,11 @@ NO_COLOR=1 github-activity karim17-xd
 
 ```text
 Recent activity for karim17-xd [cache]
-- Pushed changes to karim17-xd/TaskTrackerwithJava (main) (16h ago)
-- Pushed changes to karim17-xd/z2z-website (main) (8d ago)
-- Pushed changes to karim17-xd/z2z-website (main) (8d ago)
+- Pushed changes to karim17-xd/100ProjectBackend (main) (16h ago)
+- Created branch chore/portfolio-standardization in karim17-xd/100ProjectBackend (2d ago)
 
-Showing 3 of 3 matching event(s) (5 fetched)
-Breakdown: Push: 3
+Showing 2 of 2 matching event(s) (5 fetched)
+Breakdown: Push: 1, Create: 1
 ```
 
 ## Supported Event Types
@@ -117,3 +114,7 @@ The formatter translates the following GitHub events and falls back to a readabl
 - Fresh entries (`[cache]`) are served locally for 5 minutes without calling the GitHub API.
 - Expired entries send their saved `ETag` in an `If-None-Match` header; if GitHub responds with `304 Not Modified` (`[cache · 304]`), cached data is reused without consuming rate limit quota.
 - Corrupted cache files are safely ignored and refreshed automatically.
+
+## Roadmap.sh Project URL
+
+[https://roadmap.sh/projects/github-user-activity](https://roadmap.sh/projects/github-user-activity)
