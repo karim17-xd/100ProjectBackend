@@ -8,27 +8,44 @@ This project models library items through an OOP inheritance hierarchy and provi
 
 ## Architecture
 
-- `src/Main.java` — Entry point; launches Swing UI on the EDT via `SwingUtilities.invokeLater`
-- `src/model/LibraryItem.java`, `Book.java`, `Magazine.java` — Domain inheritance hierarchy
+- `src/Main.java` — Entry point; launches the Swing UI on the Event Dispatch Thread (EDT) via `SwingUtilities.invokeLater`
+- `src/model/LibraryItem.java`, `Book.java`, `Magazine.java` — Domain inheritance hierarchy with polymorphic late-fee calculation
 - `src/service/LibraryManager.java` — Core business logic and inventory management
 - `src/ui/LibraryGUI.java` — Swing desktop interface
 
 ### Technical Decisions
 
 - **Separation of Concerns:** Domain models (`model`), application logic (`service`), and presentation (`ui`) are isolated into distinct packages.
-- **Swing Event Dispatch Thread (EDT):** `Main.java` initializes the UI via `SwingUtilities.invokeLater` to follow Swing thread-safety conventions.
+- **Swing Thread Safety:** `Main.java` initializes the UI via `SwingUtilities.invokeLater` to follow Swing EDT conventions.
 
-## Requirements
+## Prerequisites
 
-- Java Development Kit (JDK) 17 or later
+- Java Development Kit (JDK 17 or higher; verified on JDK 21)
 
 ## Compile & Run
 
-    git clone https://github.com/karim17-xd/libararymangement.git
-    cd libararymangement
-    mkdir -p out
-    javac -d out $(find src -name "*.java")
-    java -cp out Main
+Clone the monorepo and move into the project directory:
+
+```bash
+git clone https://github.com/karim17-xd/100ProjectBackend.git
+cd 100ProjectBackend/LibraryManagementSystem
+```
+
+### Linux / macOS
+
+```bash
+mkdir -p out
+javac -d out $(find src -name "*.java")
+java -cp out Main
+```
+
+### Windows (PowerShell)
+
+```powershell
+New-Item -ItemType Directory -Force -Path out | Out-Null
+javac -d out src/Main.java src/model/*.java src/service/*.java src/ui/*.java
+java -cp out Main
+```
 
 ## Limitations & Future Improvements
 

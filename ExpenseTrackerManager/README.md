@@ -14,84 +14,74 @@ This project is a solution to the [Expense Tracker](https://roadmap.sh/projects/
 - **Zero External Dependencies:** Built entirely with standard Java (`java.nio.file`, `java.time`) including custom JSON serialization and parsing.
 - **Input Validation:** Handles invalid numeric inputs, negative or zero amounts, missing flags, invalid months, and non-existent IDs.
 
-## Tech Stack
+## Prerequisites
 
-- **Language:** Java
-- **Storage:** Local file persistence (`expenses.json` and `budgets.txt`)
-- **Build Tools:** Apache NetBeans / `javac`
+- Java Development Kit (JDK 21 or higher)
+- Apache Maven *(optional — can also compile directly with `javac`)*
 
 ## Project Structure
 
 ```text
-MainExpenseTracker/
-├── src/main/java/com/mycompany/mainexpensetracker/
-│   ├── MainExpenseTracker.java      # CLI entry point and flag parser
-│   ├── ExpenseTrackerManger.java    # Core business logic, persistence, and CSV export
-│   └── ExpenseTracker.java          # Expense data model and JSON/CSV serialization
-├── expenses.json                    # Auto-generated local storage for expenses
-├── budgets.txt                      # Auto-generated storage for monthly budgets
-└── README.md
+ExpenseTrackerManager/
+├── pom.xml
+├── README.md
+└── src/main/java/com/mycompany/mainexpensetracker/
+    ├── MainExpenseTracker.java      # CLI entry point and flag parser
+    ├── ExpenseTrackerManger.java    # Core business logic, persistence, and CSV export
+    └── ExpenseTracker.java          # Expense data model and JSON/CSV serialization
 ```
 
 ## Getting Started
 
-### Prerequisites
-
-- Java Development Kit (JDK 17 or higher)
-
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/karim17-xd/ExpenseTrackerManger.git
-cd MainExpenseTracker
+git clone https://github.com/karim17-xd/100ProjectBackend.git
+cd 100ProjectBackend/ExpenseTrackerManager
 ```
 
 ### 2. Compile the Project
+
+With Maven:
+
+```bash
+mvn compile
+```
+
+Or directly with `javac`:
 
 ```bash
 javac -d target/classes src/main/java/com/mycompany/mainexpensetracker/*.java
 ```
 
-### 3. Set Up a CLI Alias (Optional)
-
-To run the tool using `tracker` instead of the full `java -cp` command, add an alias to your shell configuration (`~/.bashrc` or `~/.zshrc`):
+### 3. Run the CLI
 
 ```bash
-alias tracker='java -cp "$HOME/NetBeansProjects/MainExpenseTracker/target/classes" com.mycompany.mainexpensetracker.MainExpenseTracker'
+java -cp target/classes com.mycompany.mainexpensetracker.MainExpenseTracker <command> [options]
 ```
 
-Reload your shell:
+*(Optional)* Add a shell alias for shorter commands:
 
 ```bash
-source ~/.bashrc
+alias tracker='java -cp "$(pwd)/target/classes" com.mycompany.mainexpensetracker.MainExpenseTracker'
 ```
 
-## Usage
+## Usage & Sample Output
 
-### Add an Expense
+### Add, Update, and Delete Expenses
 
 ```bash
 tracker add --description "Lunch" --amount 20 --category "Food"
 # Expense added successfully (ID: 1)
-```
 
-### Update an Expense
-
-```bash
 tracker update --id 1 --description "Dinner" --amount 25 --category "Food"
 # Expense updated successfully (ID: 1)
-```
 
-### Delete an Expense
-
-```bash
 tracker delete --id 1
 # Expense deleted successfully
 ```
 
 ### List Expenses
-
-View all expenses or filter by category:
 
 ```bash
 tracker list
@@ -102,9 +92,7 @@ tracker list
 tracker list --category "Food"
 ```
 
-### View Summary
-
-View total expenses overall or for a specific month (1-12) of the current year:
+### View Summary & Set Monthly Budgets
 
 ```bash
 tracker summary
@@ -112,16 +100,12 @@ tracker summary
 
 tracker summary --month 12
 # Total expenses for December: $30
-```
 
-### Set a Monthly Budget
-
-```bash
 tracker budget --month 12 --amount 100
 # Budget for December set to $100
 ```
 
-If an added or updated expense pushes the monthly total over the limit, a warning is displayed automatically:
+If an expense pushes the monthly total over the limit, a warning is printed automatically:
 
 ```text
 Warning: You have exceeded your December budget of $100 (Current total: $120)

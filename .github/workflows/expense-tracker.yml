@@ -1,0 +1,26 @@
+name: CI - Expense Tracker Manager
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ExpenseTrackerManager/**'
+      - '.github/workflows/expense-tracker.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ExpenseTrackerManager/**'
+      - '.github/workflows/expense-tracker.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compile with Maven
+        run: mvn -B -f ExpenseTrackerManager/pom.xml compile
